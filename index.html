@@ -360,9 +360,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     {id:"thanksgiving",from:y=>add(nthDow(y,9,1,2),-10), to:y=>nthDow(y,9,1,2), c:["#C9682B","#E3A33B"], text:"Happy Thanksgiving from GTR Retail", extra:["Thank you for supporting a local shop"]},
     {id:"halloween",  from:y=>md(y,"10-18"), to:y=>md(y,"10-31"), c:["#F2771E","#6E35B8"], text:"Happy Halloween from GTR Retail", extra:["Spooky flexi critters at Farm Fresh Market"]},
     {id:"holidays",   from:y=>md(y,"12-01"), to:y=>md(y,"12-31"), c:["#C9302C","#1E8A4C"], text:"Happy Holidays from GTR Retail", extra:["Custom Christmas gifts: message us early", "Farm Fresh Market adds Fridays 3-7 pm in December"]}
-    /* SUGGESTION ONLY (Wes, WO-280), not live text: a Christmas order cut-off line such as
-       "Custom Christmas orders: order by <date> to get them before Dec 24". Tanner picks the date
-       and OKs it before it goes in the holidays `extra` list. */
   ];
   /* Market and product promos: shown alongside a season while active.
      replaceSeason:true = show only the promo (Tanner skipped Halloween 2026 for Tinseltown). */
@@ -370,7 +367,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     {from:"2026-10-30", to:"2026-11-22", replaceSeason:true, c:["#C9302C","#1E8A4C"],
      text:["See us at the Tinseltown Winter Market, Nov 20-22, Bonnetts Energy Centre, Grande Prairie",
            "Christmas flexi dragons, reindeer, snakes and keychains, all printed here in Dawson Creek, BC and Grande Prairie, AB",
-           "Can't make it? Order custom gifts any time: text 587-202-0224"]}
+           "Can't make it? Order custom gifts any time: text 587-202-0224"]},
+    /* Christmas order cut-off (Tanner picked Dec 10, Dec 1 2026): hides itself after Dec 10. */
+    {from:"2026-12-01", to:"2026-12-10", c:["#C9302C","#1E8A4C"],
+     text:"Custom Christmas orders: order by Dec 10 for pickup before Christmas"}
   ];
 
   const el = document.getElementById("season"), track = document.getElementById("season-track");
